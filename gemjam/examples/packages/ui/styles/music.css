@@ -1,0 +1,265 @@
+/*
+Copyright 2026 Google LLC
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+*/
+
+.music-response-card {
+  margin-top: 12px;
+  padding: 18px;
+  overflow: hidden;
+  border: 1px solid rgb(174 203 250 / 82%);
+  border-radius: 26px 19px 28px 20px;
+  background: #fbfcff;
+  box-shadow: 0 14px 34px rgb(66 133 244 / 10%);
+}
+
+.take-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.take-heading h3 {
+  margin: 0;
+  font-size: 1.16rem;
+  font-weight: 650;
+  letter-spacing: -0.025em;
+}
+
+.take-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.take-more-menu {
+  position: relative;
+}
+
+.take-more.icon-button {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--color-google-grey-200);
+  background: rgb(255 255 255 / 68%);
+  color: var(--color-google-grey-600);
+  box-shadow: none;
+}
+
+.take-more.icon-button svg {
+  width: 15px;
+  height: 15px;
+}
+
+.take-more-popover {
+  top: calc(100% + 10px);
+  right: -4px;
+  width: 170px;
+}
+
+.take-loop.icon-button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-google-blue-200);
+  background: rgb(255 255 255 / 82%);
+  color: var(--color-google-blue-700);
+  box-shadow: 0 0 0 4px rgb(232 240 254 / 78%);
+}
+
+.take-loop.icon-button svg {
+  width: 18px;
+  height: 18px;
+}
+
+.take-loop.icon-button[aria-pressed="true"] {
+  border-color: var(--color-google-blue-500);
+  background: var(--color-google-blue-50);
+  color: var(--color-google-blue-700);
+  box-shadow: 0 0 0 4px rgb(174 203 250 / 58%);
+}
+
+.take-play.icon-button {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  box-shadow: 0 6px 18px rgb(66 133 244 / 22%), 0 0 0 4px rgb(232 240 254 / 78%);
+}
+
+.take-play.icon-button svg {
+  width: 18px;
+  height: 18px;
+}
+
+.take-loop.icon-button:hover,
+.take-play.icon-button:hover {
+  transform: scale(1.035);
+}
+
+.take-more.icon-button:hover {
+  border-color: var(--color-google-grey-300);
+  background: #fff;
+  color: var(--color-google-grey-800);
+  transform: scale(1.025);
+}
+
+.mini-roll {
+  position: relative;
+  height: 156px;
+  margin-top: 16px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border: 1px solid rgb(218 220 224 / 84%);
+  border-radius: 17px;
+  background: rgb(255 255 255 / 72%);
+  scrollbar-color: var(--color-google-grey-300) transparent;
+  scrollbar-width: thin;
+}
+
+.mini-roll-content {
+  position: relative;
+  min-height: 100%;
+  overflow: hidden;
+}
+
+.mini-keyboard {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  overflow: hidden;
+  border-right: 1px solid rgb(218 220 224 / 82%);
+  border-radius: 16px 0 0 16px;
+  background: rgb(255 255 255 / 82%);
+}
+
+.mini-key {
+  position: absolute;
+  right: 0;
+  left: 0;
+  border-bottom: 1px solid rgb(232 234 237 / 76%);
+  background: rgb(255 255 255 / 88%);
+}
+
+.mini-key[data-black="true"] {
+  left: 48%;
+  right: -1px;
+  z-index: 2;
+  border: 0;
+  border-radius: 4px 0 0 4px;
+  background: var(--color-google-grey-300);
+}
+
+.mini-key small {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 3px;
+  padding: 1px 3px;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 92%);
+  color: var(--color-google-grey-600);
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+.mini-roll-viewport {
+  position: absolute;
+  inset: 0 0 0 40px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-color: var(--color-google-grey-300) transparent;
+  scrollbar-width: thin;
+}
+
+.mini-roll-timeline {
+  position: relative;
+  min-width: calc(100% - 8px);
+  height: 100%;
+}
+
+.mini-roll-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.62;
+  background-image:
+    linear-gradient(to right, var(--color-google-grey-200) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(218 220 224 / 72%) 1px, transparent 1px);
+  background-size: 12.5% 100%, 100% var(--mini-row-height);
+}
+
+.mini-note {
+  position: absolute;
+  height: var(--mini-note-height);
+  min-width: 5px;
+  border-radius: 999px;
+  background: var(--color-google-blue-500);
+  box-shadow: 0 2px 5px rgb(66 133 244 / 18%);
+  transform: translateY(-50%);
+}
+
+.mini-note[data-active="true"] {
+  background: var(--color-google-purple-500);
+  box-shadow: 0 0 0 2px rgb(255 255 255 / 86%), 0 3px 10px rgb(161 66 244 / 42%);
+}
+
+.mini-playhead {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--color-google-blue-600);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 55%);
+  pointer-events: none;
+}
+
+.take-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.take-meta span {
+  padding: 5px 9px;
+  border: 1px solid rgb(218 220 224 / 86%);
+  border-radius: var(--radius-control);
+  background: rgb(255 255 255 / 74%);
+  color: var(--app-ink-muted);
+  font-size: 0.7rem;
+  font-weight: 620;
+}
+
+@media (max-width: 560px) {
+  .music-response-card { padding: 14px; border-radius: 22px 16px 23px 17px; }
+  .mini-roll { height: 132px; }
+}
+
+.piano-key-surface { position: relative; height: var(--piano-keyboard-height, 100px); }
+.piano-key-surface button {
+  position: absolute;
+  top: 0;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  height: 100%;
+  padding: 0 0 8px;
+  border-radius: 0 0 7px 7px;
+  touch-action: none;
+}
+.piano-key-surface .black-key { height: 61%; z-index: 1; }

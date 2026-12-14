@@ -1,0 +1,25 @@
+{
+  "name": "@gemjam/ui",
+  "version": "0.0.0",
+  "private": true,
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "peerDependencies": {
+    "react": "^19.2.3"
+  },
+  "exports": {
+    ".": "./index.tsx",
+    "./chat": "./components/chat/index.tsx",
+    "./controls": "./components/controls/index.tsx",
+    "./google-colors.css": "./styles/google-colors.css",
+    "./layout": "./components/layout/index.tsx",
+    "./menus": "./components/menus/index.tsx",
+    "./music": "./components/music/index.tsx",
+    "./music.css": "./styles/music.css",
+    "./sidebar": "./components/sidebar/index.tsx",
+    "./theme.css": "./styles/theme.css",
+    "./icons": "./components/icons/index.tsx"
+  },
+  "license": "Apache-2.0"
+}

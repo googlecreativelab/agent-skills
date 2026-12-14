@@ -1,0 +1,180 @@
+{
+  "AgentRevisionSchema": {
+    "type": "OBJECT",
+    "required": ["title", "explanation", "revisedClip", "suggestedActions"],
+    "properties": {
+      "title": { "type": "STRING" },
+      "explanation": { "type": "STRING" },
+      "revisedClip": {
+        "type": "OBJECT",
+        "required": ["id", "name", "bpm", "timeSignature", "notes"],
+        "properties": {
+          "id": { "type": "STRING" },
+          "name": { "type": "STRING" },
+          "bpm": { "type": "INTEGER" },
+          "timeSignature": {
+            "type": "ARRAY",
+            "items": { "type": "INTEGER" },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "key": { "type": "STRING" },
+          "notes": {
+            "type": "ARRAY",
+            "items": {
+              "type": "OBJECT",
+              "required": ["id", "pitch", "velocity", "startBeat", "durationBeats"],
+              "properties": {
+                "id": { "type": "STRING" },
+                "pitch": { "type": "INTEGER" },
+                "velocity": { "type": "INTEGER" },
+                "startBeat": { "type": "NUMBER" },
+                "durationBeats": { "type": "NUMBER" },
+                "channel": { "type": "INTEGER" }
+              }
+            }
+          }
+        }
+      },
+      "annotations": {
+        "type": "ARRAY",
+        "items": {
+          "type": "OBJECT",
+          "required": ["startBeat", "endBeat", "label", "explanation"],
+          "properties": {
+            "startBeat": { "type": "NUMBER" },
+            "endBeat": { "type": "NUMBER" },
+            "label": { "type": "STRING" },
+            "explanation": { "type": "STRING" },
+            "relatedNoteIds": {
+              "type": "ARRAY",
+              "items": { "type": "STRING" }
+            }
+          }
+        }
+      },
+      "suggestedActions": {
+        "type": "ARRAY",
+        "items": { "type": "STRING" }
+      }
+    }
+  },
+  "EduLessonDataSchema": {
+    "type": "OBJECT",
+    "required": ["topic", "steps"],
+    "properties": {
+      "topic": { "type": "STRING" },
+      "steps": {
+        "type": "ARRAY",
+        "items": {
+          "type": "OBJECT",
+          "required": ["title", "text", "clip"],
+          "properties": {
+            "title": { "type": "STRING" },
+            "text": { "type": "STRING" },
+            "clip": {
+              "type": "OBJECT",
+              "required": ["id", "name", "bpm", "timeSignature", "notes"],
+              "properties": {
+                "id": { "type": "STRING" },
+                "name": { "type": "STRING" },
+                "bpm": { "type": "INTEGER" },
+                "timeSignature": {
+                  "type": "ARRAY",
+                  "items": { "type": "INTEGER" },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "key": { "type": "STRING" },
+                "notes": {
+                  "type": "ARRAY",
+                  "items": {
+                    "type": "OBJECT",
+                    "required": ["id", "pitch", "velocity", "startBeat", "durationBeats"],
+                    "properties": {
+                      "id": { "type": "STRING" },
+                      "pitch": { "type": "INTEGER" },
+                      "velocity": { "type": "INTEGER" },
+                      "startBeat": { "type": "NUMBER" },
+                      "durationBeats": { "type": "NUMBER" },
+                      "channel": { "type": "INTEGER" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "PracticeDataSchema": {
+    "type": "OBJECT",
+    "required": ["topic", "steps"],
+    "properties": {
+      "topic": { "type": "STRING" },
+      "steps": {
+        "type": "ARRAY",
+        "items": {
+          "type": "OBJECT",
+          "required": ["title", "instructions", "targetPitches", "targetClip"],
+          "properties": {
+            "title": { "type": "STRING" },
+            "instructions": { "type": "STRING" },
+            "targetPitches": {
+              "type": "ARRAY",
+              "items": { "type": "INTEGER" }
+            },
+            "targetClip": {
+              "type": "OBJECT",
+              "required": ["id", "name", "bpm", "timeSignature", "notes"],
+              "properties": {
+                "id": { "type": "STRING" },
+                "name": { "type": "STRING" },
+                "bpm": { "type": "INTEGER" },
+                "timeSignature": {
+                  "type": "ARRAY",
+                  "items": { "type": "INTEGER" },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "key": { "type": "STRING" },
+                "notes": {
+                  "type": "ARRAY",
+                  "items": {
+                    "type": "OBJECT",
+                    "required": ["id", "pitch", "velocity", "startBeat", "durationBeats"],
+                    "properties": {
+                      "id": { "type": "STRING" },
+                      "pitch": { "type": "INTEGER" },
+                      "velocity": { "type": "INTEGER" },
+                      "startBeat": { "type": "NUMBER" },
+                      "durationBeats": { "type": "NUMBER" },
+                      "channel": { "type": "INTEGER" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "LessonCritiqueSchema": {
+    "type": "OBJECT",
+    "required": ["assessment", "strengths", "suggestions", "readyToAdvance"],
+    "properties": {
+      "assessment": { "type": "STRING" },
+      "strengths": {
+        "type": "ARRAY",
+        "items": { "type": "STRING" }
+      },
+      "suggestions": {
+        "type": "ARRAY",
+        "items": { "type": "STRING" }
+      },
+      "readyToAdvance": { "type": "BOOLEAN" }
+    }
+  }
+}

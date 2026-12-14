@@ -1,0 +1,117 @@
+/*
+Copyright 2026 Google LLC
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+*/
+
+:root {
+  --color-google-red-50: #fce8e6;
+  --color-google-red-100: #fad2cf;
+  --color-google-red-200: #f6aea9;
+  --color-google-red-300: #f28b82;
+  --color-google-red-400: #ee675c;
+  --color-google-red-500: #ea4335;
+  --color-google-red-600: #d93025;
+  --color-google-red-700: #c5221f;
+  --color-google-red-800: #b31412;
+  --color-google-red-900: #a50e0e;
+
+  --color-google-orange-50: #feefe3;
+  --color-google-orange-100: #fedfc8;
+  --color-google-orange-200: #fdc69c;
+  --color-google-orange-300: #fcad70;
+  --color-google-orange-400: #fa903e;
+  --color-google-orange-500: #fa7b17;
+  --color-google-orange-600: #e8710a;
+  --color-google-orange-700: #d56e0c;
+  --color-google-orange-800: #c26401;
+  --color-google-orange-900: #b06000;
+
+  --color-google-yellow-50: #fef7e0;
+  --color-google-yellow-100: #feefc3;
+  --color-google-yellow-200: #fde293;
+  --color-google-yellow-300: #fdd663;
+  --color-google-yellow-400: #fcc934;
+  --color-google-yellow-500: #fbbc04;
+  --color-google-yellow-600: #f9ab00;
+  --color-google-yellow-700: #f29900;
+  --color-google-yellow-800: #ea8600;
+  --color-google-yellow-900: #e37400;
+
+  --color-google-green-50: #e6f4ea;
+  --color-google-green-100: #ceead6;
+  --color-google-green-200: #a8dab5;
+  --color-google-green-300: #81c995;
+  --color-google-green-400: #5bb974;
+  --color-google-green-500: #34a853;
+  --color-google-green-600: #1e8e3e;
+  --color-google-green-700: #188038;
+  --color-google-green-800: #137333;
+  --color-google-green-900: #0d652d;
+
+  --color-google-cyan-50: #e4f7fb;
+  --color-google-cyan-100: #cbf0f8;
+  --color-google-cyan-200: #a1e4f2;
+  --color-google-cyan-300: #78d9ec;
+  --color-google-cyan-400: #4ecde6;
+  --color-google-cyan-500: #24c1e0;
+  --color-google-cyan-600: #12b5cb;
+  --color-google-cyan-700: #129eaf;
+  --color-google-cyan-800: #098591;
+  --color-google-cyan-900: #007b83;
+
+  --color-google-blue-50: #e8f0fe;
+  --color-google-blue-100: #d2e3fc;
+  --color-google-blue-200: #aecbfa;
+  --color-google-blue-300: #8ab4f8;
+  --color-google-blue-400: #669df6;
+  --color-google-blue-500: #4285f4;
+  --color-google-blue-600: #1a73e8;
+  --color-google-blue-700: #1967d2;
+  --color-google-blue-800: #185abc;
+  --color-google-blue-900: #174ea6;
+
+  --color-google-purple-50: #f3e8fd;
+  --color-google-purple-100: #e9d2fd;
+  --color-google-purple-200: #d7aefb;
+  --color-google-purple-300: #c58af9;
+  --color-google-purple-400: #af5cf7;
+  --color-google-purple-500: #a142f4;
+  --color-google-purple-600: #9334e6;
+  --color-google-purple-700: #8430ce;
+  --color-google-purple-800: #7627bb;
+  --color-google-purple-900: #681da8;
+
+  --color-google-pink-50: #fde7f3;
+  --color-google-pink-100: #fdcfe8;
+  --color-google-pink-200: #fba9d6;
+  --color-google-pink-300: #ff8bcb;
+  --color-google-pink-400: #ff63b8;
+  --color-google-pink-500: #f439a0;
+  --color-google-pink-600: #e52592;
+  --color-google-pink-700: #d01884;
+  --color-google-pink-800: #b80672;
+  --color-google-pink-900: #9c166b;
+
+  --color-google-grey-50: #f8f9fa;
+  --color-google-grey-100: #f1f3f4;
+  --color-google-grey-200: #e8eaed;
+  --color-google-grey-300: #dadce0;
+  --color-google-grey-400: #bdc1c6;
+  --color-google-grey-500: #9aa0a6;
+  --color-google-grey-600: #80868b;
+  --color-google-grey-650: #70757a;
+  --color-google-grey-700: #5f6368;
+  --color-google-grey-800: #3c4043;
+  --color-google-grey-900: #202124;
+}

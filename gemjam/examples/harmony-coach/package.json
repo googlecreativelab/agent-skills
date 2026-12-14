@@ -1,0 +1,31 @@
+{
+  "name": "@gemjam/harmony-coach",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev -p 3017",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit --incremental false",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@gemjam/ui": "*",
+    "@google/genai": "^1.38.0",
+    "next": "16.4.6",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "server-only": "^0.0.1",
+    "tone": "^15.1.22",
+    "@gemjam/gemini-config": "*"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "typescript": "^5"
+  },
+  "license": "Apache-2.0"
+}
