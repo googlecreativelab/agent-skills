@@ -1,0 +1,309 @@
+/*
+Copyright 2026 Google LLC
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    https://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+*/
+
+@import '@gemjam/ui/google-colors.css';
+@import '@gemjam/ui/theme.css';
+@import '@gemjam/ui/music.css';
+
+body { padding: 0; background-color: #1a120f; }
+
+.drum-page {
+  --ground: #1a120f;
+  --foreground: #f9e7ce;
+  --muted: #c6ac91;
+  --control: #2a1b15;
+  --line: #71523e;
+  --active: #f0b46b;
+  --active-text: #26180f;
+  --header-gutter: clamp(16px, 5vw, 72px);
+  --panel-top: 76px;
+  --instrument-surface-height: clamp(62px, 14vh, 100px);
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: var(--ground);
+  color: var(--foreground);
+}
+
+.drum-header {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  pointer-events: none;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 18px var(--header-gutter);
+}
+
+.drum-header > :is(.jukebox-anchor, .drum-actions) { pointer-events: auto; }
+
+.drum-header h1 {
+  display: flex;
+  align-items: baseline;
+  gap: .55em;
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: clamp(1.9rem, 4vw, 2.75rem);
+  font-weight: 500;
+  letter-spacing: -.045em;
+}
+
+.drum-actions { display: flex; align-items: center; justify-self: end; gap: 8px; }
+
+.panel-trigger, .trio-panel button {
+  border: 1px solid var(--line);
+  color: var(--foreground);
+  background: var(--control);
+  font: inherit;
+}
+.panel-trigger, .trio-panel button { cursor: pointer; }
+.panel-trigger, .trio-panel button { padding: 7px 12px; border-radius: 999px; font-size: .85rem; }
+.panel-trigger { min-height: 36px; }
+.trio-panel button:disabled { opacity: .7; cursor: wait; }
+
+.stage-layout, .drum-stage, .canvas-host { position: absolute; inset: 0; }
+.canvas-host { cursor: grab; }
+.canvas-host:active { cursor: grabbing; }
+.canvas-host canvas { display: block; touch-action: none; }
+.loading { position: absolute; inset: 42% 0 auto; text-align: center; pointer-events: none; }
+
+.drum-footer {
+  position: absolute;
+  inset: auto 0 max(0px, env(safe-area-inset-bottom));
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 0 16px 16px;
+  pointer-events: none;
+}
+.drum-footer > :is(.play-mode, .trio-keys, .drum-pads) { pointer-events: auto; }
+.panel-trigger:hover, .trio-panel button:hover { border-color: var(--active); }
+
+.trio-keys {
+  --piano-keyboard-height: var(--instrument-surface-height);
+  width: min(100%, 590px);
+}
+.trio-keys button {
+  gap: 3px;
+  padding: 0 2px 7px;
+  border: 1px solid #b99772;
+  background: #f8e7ce;
+  color: #38261b;
+  font-family: inherit;
+  font-weight: 600;
+  font-size: clamp(9px, 2vw, 12px);
+  line-height: 1.1;
+  cursor: pointer;
+}
+.trio-keys .black-key { background: #332419; color: #f8e7ce; border-color: #332419; }
+.trio-keys button[data-active="true"] { background: var(--active); color: var(--active-text); }
+.trio-keys button:disabled { cursor: default; opacity: .6; }
+.trio-keys kbd { font-family: inherit; font-size: .9em; font-weight: 650; }
+.trio-keys button span { overflow-wrap: anywhere; }
+.trio-keys button:focus-visible { z-index: 2; }
+
+.drum-pads {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  align-content: center;
+  gap: 7px;
+  width: min(100%, 590px);
+  height: var(--instrument-surface-height);
+}
+.drum-pads button {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 4px;
+  min-height: 60px;
+  padding: 4px 2px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--control);
+  color: var(--foreground);
+  font: inherit;
+  font-size: clamp(9px, 2.3vw, 12px);
+  cursor: pointer;
+}
+.drum-pads kbd { color: var(--muted); font-weight: 650; }
+.drum-pads button:hover { border-color: var(--active); }
+.drum-pads button[data-active="true"] { background: var(--active); color: var(--active-text); }
+.drum-pads button[data-active="true"] kbd { color: inherit; }
+.drum-pads button:disabled { opacity: .6; cursor: default; }
+
+.drum-page button:focus-visible { outline: 2px solid var(--active); outline-offset: 3px; }
+.stage-hint, .stage-notice { margin: 0; color: var(--muted); text-align: center; font-size: .8rem; }
+
+@media (max-width: 560px) {
+  .drum-page { --panel-top: 66px; }
+  .drum-header { padding-block: 12px; gap: 8px; }
+  .drum-header h1 { font-size: clamp(1.35rem, 5.8vw, 1.9rem); white-space: nowrap; }
+  .stage-hint { font-size: .75rem; }
+}
+
+.part-controls {
+  position: absolute;
+  inset: 50% var(--header-gutter) auto auto;
+  translate: 0 -50%;
+  display: grid;
+  gap: 8px;
+  width: 140px;
+}
+
+@media (max-width: 860px) {
+  .part-controls {
+    inset: auto 0 calc(max(0px, env(safe-area-inset-bottom)) + var(--instrument-surface-height) + 85px);
+    translate: none;
+    width: auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 0 16px 4px;
+  }
+}
+
+.play-mode {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.part-controls button, .play-mode button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--control);
+  color: var(--foreground);
+  font-size: .85rem;
+  cursor: pointer;
+}
+
+.part-controls button:hover { border-color: var(--active); }
+.part-controls button[aria-pressed="false"] { color: var(--muted); }
+.part-controls .lamp { width: 9px; height: 9px; border: 1px solid var(--muted); border-radius: 50%; }
+.part-controls button[aria-pressed="true"] .lamp { background: var(--active); border-color: var(--active); }
+.play-mode button { padding: 3px 8px; border-color: transparent; background: transparent; font-size: .8rem; }
+.play-mode button[aria-pressed="true"] { border-color: var(--line); background: var(--control); }
+
+/* Popovers stay outside the stage grid's layout. */
+.trio-panel {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--ground);
+  color: var(--foreground);
+  box-shadow: 0 14px 38px rgb(0 0 0 / 25%);
+  font-size: .875rem;
+}
+.trio-panel[popover] {
+  position: fixed;
+  inset: var(--panel-top) var(--header-gutter) auto auto;
+  max-height: calc(100dvh - var(--panel-top) - 12px);
+  overflow: auto;
+}
+.trio-panel[popover]:popover-open { animation: panel-open 180ms ease-out both; }
+@keyframes panel-open {
+  from { opacity: 0; translate: 0 -5px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trio-panel[popover]:popover-open { animation: none; }
+}
+.trio-panel.jukebox-panel {
+  inset-inline: 0;
+  margin-inline: auto;
+  width: min(720px, calc(100vw - 28px));
+}
+.trio-panel .trio-primary {
+  color: var(--active-text);
+  background: var(--active);
+  border-color: transparent;
+}
+.jukebox-toolbar, .jukebox-timeline, .jukebox-transport { display: flex; align-items: center; gap: 10px; }
+.jukebox-toolbar { flex-wrap: wrap; }
+.jukebox-transport { gap: 6px; }
+.jukebox-panel .jukebox-track-picker {
+  anchor-name: --trio-track-picker;
+  display: flex;
+  flex: 0 1 154px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  min-height: 34px;
+  border-radius: 10px;
+}
+.jukebox-track-picker span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jukebox-track-picker svg { width: 12px; height: 12px; flex-shrink: 0; rotate: 90deg; }
+.trio-panel.jukebox-track-menu {
+  position-anchor: --trio-track-picker;
+  inset: calc(var(--panel-top) + 60px) 0 auto;
+  margin-inline: auto;
+  width: min(230px, calc(100vw - 28px));
+}
+@supports (left: anchor(left)) {
+  .trio-panel.jukebox-track-menu { inset: calc(anchor(bottom) + 8px) auto auto anchor(left); margin: 0; }
+}
+.jukebox-track-menu button { width: 100%; text-align: left; border-radius: 8px; }
+.jukebox-track-menu button[aria-current="true"] { border-color: var(--active); }
+.jukebox-transport .icon-control[aria-expanded="true"] { border-color: var(--active); }
+.jukebox-transport .jukebox-play { width: 38px; height: 38px; }
+.trio-panel .icon-control, .panel-trigger.icon-control {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+}
+.icon-control svg { width: 19px; height: 19px; }
+.jukebox-timeline { flex: 1; min-width: 160px; font-variant-numeric: tabular-nums; color: var(--muted); }
+.jukebox-timeline input { flex: 1; min-width: 0; margin: 0; accent-color: var(--active); }
+@media (max-width: 500px) {
+  .jukebox-panel .jukebox-track-picker { flex: 1; }
+  .jukebox-timeline { flex-basis: 100%; }
+}
+#trio-piano-roll:not([hidden]) { margin-top: 12px; }
+.jukebox-track-search {
+  box-sizing: border-box;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 7px 9px;
+  background: var(--control);
+  color: var(--foreground);
+  font: inherit;
+}
+.jukebox-track-list { display: grid; gap: 4px; max-height: 160px; overflow: auto; margin-block: 8px; }
+.jukebox-track-menu p { margin: 6px 0; color: var(--muted); }
+.jukebox-panel .mini-roll { height: 170px; margin-top: 0; background: #f2e8db; }
+.jukebox-panel .mini-roll-content { height: 100% !important; }
+.jukebox-panel .mini-roll-timeline { width: 100% !important; }
+.jukebox-panel .mini-note { background: #9e6744; box-shadow: none; }
+.jukebox-panel .mini-note[data-active="true"], .jukebox-panel .mini-playhead { background: #83370b; }
+
+.settings-panel { width: min(290px, calc(100vw - 28px)); }
+.note-label-setting { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+.note-label-setting input { margin: 0; accent-color: var(--active); }
+.trio-panel h2 { margin: 0 0 8px; font-size: 1.05rem; }

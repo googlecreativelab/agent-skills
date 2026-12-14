@@ -1,0 +1,30 @@
+{
+  "name": "gemjam-examples",
+  "private": true,
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "workspaces": [
+    "music-chat",
+    "harmony-coach",
+    "audio-reactive-playground",
+    "choir",
+    "jazz-trio",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:music-chat": "npm run dev --workspace @gemjam/music-chat",
+    "dev:harmony": "npm run dev --workspace @gemjam/harmony-coach",
+    "dev:playground": "npm run dev --workspace @gemjam/audio-reactive-playground",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "dev:jazz-trio": "npm run dev --workspace @gemjam/jazz-trio",
+    "dev:choir": "npm run dev --workspace @gemjam/choir",
+    "test": "node --conditions=react-server --import=tsx --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15"
+  },
+  "license": "Apache-2.0"
+}
